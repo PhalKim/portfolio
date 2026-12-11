@@ -1,7 +1,7 @@
 // Live clock on the status board and an illustrative latency sparkline.
 const clock = document.getElementById("clock");
 const spark = document.getElementById("spark");
-const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
 
 document.getElementById("year").textContent = new Date().getFullYear();
 
@@ -18,10 +18,9 @@ function draw() {
 tick();
 draw();
 setInterval(tick, 1000);
-if (!reduceMotion) {
-  setInterval(() => {
-    points.shift();
-    points.push(Math.random() < 0.08 ? 45 + Math.random() * 10 : 20 + Math.random() * 15);
-    draw();
-  }, 1200);
-}
+setInterval(() => {
+  if (reduceMotion.matches) return;
+  points.shift();
+  points.push(Math.random() < 0.08 ? 45 + Math.random() * 10 : 20 + Math.random() * 15);
+  draw();
+}, 1200);
